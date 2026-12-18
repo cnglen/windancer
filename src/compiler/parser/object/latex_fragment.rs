@@ -69,7 +69,27 @@ pub(crate) fn latex_fragment_parser<'a, C: 'a>()
     // PRE$CHAR$POST
     // PRE$BORDER1 BODY BORDER2$POST
     let post = any()
-        .filter(|c: &char| c.is_ascii_punctuation() || matches!(c, ' ' | '\t' | '\r' | '\n'| '，'| '。'|'？'|'！'|'：'|'、'|'”'|'“'|'‘'|'’'|'；'| '​' ))
+        .filter(|c: &char| {
+            c.is_ascii_punctuation()
+                || matches!(
+                    c,
+                    ' ' | '\t'
+                        | '\r'
+                        | '\n'
+                        | '，'
+                        | '。'
+                        | '？'
+                        | '！'
+                        | '：'
+                        | '、'
+                        | '”'
+                        | '“'
+                        | '‘'
+                        | '’'
+                        | '；'
+                        | '​'
+                )
+        })
         .or(end().to('x'));
     let border1 = none_of("\r\n \t.,;$");
     let border2 = none_of("\r\n \t.,$");
