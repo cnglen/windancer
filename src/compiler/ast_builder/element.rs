@@ -411,7 +411,7 @@ pub struct AffiliatedKeyword {
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct LatexEnvironment {
-    pub(crate) text: String,
+    pub text: String,
 }
 
 #[derive(Clone, Debug, Serialize, Deserialize)]
